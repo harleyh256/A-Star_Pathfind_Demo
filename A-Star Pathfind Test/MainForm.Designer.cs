@@ -34,17 +34,23 @@
             btnPlaceTarget = new Button();
             btnSelectStart = new Button();
             btnObstacles = new Button();
-            nudYSize = new NumericUpDown();
+            nudY = new NumericUpDown();
             labelYSize = new Label();
             nudX = new NumericUpDown();
             labelXSize = new Label();
+            GroupBoxPathfind = new GroupBox();
+            btnNextStep = new Button();
+            btnRunSteps = new Button();
+            btnRun = new Button();
+            lblReadiness = new Label();
             ((System.ComponentModel.ISupportInitialize)SplitContainer).BeginInit();
             SplitContainer.Panel2.SuspendLayout();
             SplitContainer.SuspendLayout();
             FlowLayoutPanelRightControls.SuspendLayout();
             GroupBoxGridConfig.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudYSize).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudY).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudX).BeginInit();
+            GroupBoxPathfind.SuspendLayout();
             SuspendLayout();
             // 
             // SplitContainer
@@ -66,6 +72,7 @@
             // 
             FlowLayoutPanelRightControls.AutoScroll = true;
             FlowLayoutPanelRightControls.Controls.Add(GroupBoxGridConfig);
+            FlowLayoutPanelRightControls.Controls.Add(GroupBoxPathfind);
             FlowLayoutPanelRightControls.Dock = DockStyle.Fill;
             FlowLayoutPanelRightControls.Location = new Point(0, 0);
             FlowLayoutPanelRightControls.Name = "FlowLayoutPanelRightControls";
@@ -77,7 +84,7 @@
             GroupBoxGridConfig.Controls.Add(btnPlaceTarget);
             GroupBoxGridConfig.Controls.Add(btnSelectStart);
             GroupBoxGridConfig.Controls.Add(btnObstacles);
-            GroupBoxGridConfig.Controls.Add(nudYSize);
+            GroupBoxGridConfig.Controls.Add(nudY);
             GroupBoxGridConfig.Controls.Add(labelYSize);
             GroupBoxGridConfig.Controls.Add(nudX);
             GroupBoxGridConfig.Controls.Add(labelXSize);
@@ -115,14 +122,14 @@
             btnObstacles.Text = "Place Obstacles";
             btnObstacles.UseVisualStyleBackColor = true;
             // 
-            // nudYSize
+            // nudY
             // 
-            nudYSize.Location = new Point(47, 46);
-            nudYSize.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudYSize.Name = "nudYSize";
-            nudYSize.Size = new Size(217, 23);
-            nudYSize.TabIndex = 3;
-            nudYSize.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            nudY.Location = new Point(47, 46);
+            nudY.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudY.Name = "nudY";
+            nudY.Size = new Size(217, 23);
+            nudY.TabIndex = 3;
+            nudY.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // labelYSize
             // 
@@ -151,6 +158,56 @@
             labelXSize.TabIndex = 0;
             labelXSize.Text = "x Size";
             // 
+            // GroupBoxPathfind
+            // 
+            GroupBoxPathfind.Controls.Add(btnNextStep);
+            GroupBoxPathfind.Controls.Add(btnRunSteps);
+            GroupBoxPathfind.Controls.Add(btnRun);
+            GroupBoxPathfind.Controls.Add(lblReadiness);
+            GroupBoxPathfind.Location = new Point(3, 116);
+            GroupBoxPathfind.Name = "GroupBoxPathfind";
+            GroupBoxPathfind.Size = new Size(270, 76);
+            GroupBoxPathfind.TabIndex = 1;
+            GroupBoxPathfind.TabStop = false;
+            GroupBoxPathfind.Text = "Run Algorithm";
+            // 
+            // btnNextStep
+            // 
+            btnNextStep.Enabled = false;
+            btnNextStep.Location = new Point(199, 37);
+            btnNextStep.Name = "btnNextStep";
+            btnNextStep.Size = new Size(65, 32);
+            btnNextStep.TabIndex = 3;
+            btnNextStep.Text = "Next Step";
+            btnNextStep.UseVisualStyleBackColor = true;
+            // 
+            // btnRunSteps
+            // 
+            btnRunSteps.Location = new Point(81, 37);
+            btnRunSteps.Name = "btnRunSteps";
+            btnRunSteps.Size = new Size(112, 32);
+            btnRunSteps.TabIndex = 2;
+            btnRunSteps.Text = "Run Step-By-Step";
+            btnRunSteps.UseVisualStyleBackColor = true;
+            // 
+            // btnRun
+            // 
+            btnRun.Location = new Point(6, 37);
+            btnRun.Name = "btnRun";
+            btnRun.Size = new Size(69, 32);
+            btnRun.TabIndex = 1;
+            btnRun.Text = "Run Fully";
+            btnRun.UseVisualStyleBackColor = true;
+            // 
+            // lblReadiness
+            // 
+            lblReadiness.AutoSize = true;
+            lblReadiness.Location = new Point(3, 19);
+            lblReadiness.Name = "lblReadiness";
+            lblReadiness.Size = new Size(137, 15);
+            lblReadiness.TabIndex = 0;
+            lblReadiness.Text = "Algorithm Ready to Run!";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -166,8 +223,10 @@
             FlowLayoutPanelRightControls.ResumeLayout(false);
             GroupBoxGridConfig.ResumeLayout(false);
             GroupBoxGridConfig.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)nudYSize).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudY).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudX).EndInit();
+            GroupBoxPathfind.ResumeLayout(false);
+            GroupBoxPathfind.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -180,8 +239,13 @@
         private Button btnPlaceTarget;
         private Button btnSelectStart;
         private Button btnObstacles;
-        private NumericUpDown nudYSize;
+        private NumericUpDown nudY;
         private Label labelYSize;
         private NumericUpDown nudX;
+        private GroupBox GroupBoxPathfind;
+        private Label lblReadiness;
+        private Button btnNextStep;
+        private Button btnRunSteps;
+        private Button btnRun;
     }
 }
