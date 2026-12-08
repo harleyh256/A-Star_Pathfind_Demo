@@ -11,10 +11,6 @@ namespace A_Star_Pathfind_Test
         int hCost { get; set; }
         bool isObstacle { get; set; }
 
-        public Node(bool isObstacle)
-        {
-            this.isObstacle = isObstacle;
-        }
 
 
     }

@@ -43,6 +43,7 @@
             btnRunSteps = new Button();
             btnRun = new Button();
             lblReadiness = new Label();
+            txtLog = new TextBox();
             ((System.ComponentModel.ISupportInitialize)SplitContainer).BeginInit();
             SplitContainer.Panel2.SuspendLayout();
             SplitContainer.SuspendLayout();
@@ -61,6 +62,10 @@
             SplitContainer.Location = new Point(0, 0);
             SplitContainer.Name = "SplitContainer";
             // 
+            // SplitContainer.Panel1
+            // 
+            SplitContainer.Panel1.AutoScroll = true;
+            // 
             // SplitContainer.Panel2
             // 
             SplitContainer.Panel2.Controls.Add(FlowLayoutPanelRightControls);
@@ -73,6 +78,7 @@
             FlowLayoutPanelRightControls.AutoScroll = true;
             FlowLayoutPanelRightControls.Controls.Add(GroupBoxGridConfig);
             FlowLayoutPanelRightControls.Controls.Add(GroupBoxPathfind);
+            FlowLayoutPanelRightControls.Controls.Add(txtLog);
             FlowLayoutPanelRightControls.Dock = DockStyle.Fill;
             FlowLayoutPanelRightControls.Location = new Point(0, 0);
             FlowLayoutPanelRightControls.Name = "FlowLayoutPanelRightControls";
@@ -125,11 +131,13 @@
             // nudY
             // 
             nudY.Location = new Point(47, 46);
+            nudY.Maximum = new decimal(new int[] { 25, 0, 0, 0 });
             nudY.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudY.Name = "nudY";
             nudY.Size = new Size(217, 23);
             nudY.TabIndex = 3;
             nudY.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            nudY.ValueChanged += nudY_ValueChanged;
             // 
             // labelYSize
             // 
@@ -143,11 +151,13 @@
             // nudX
             // 
             nudX.Location = new Point(47, 17);
+            nudX.Maximum = new decimal(new int[] { 25, 0, 0, 0 });
             nudX.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudX.Name = "nudX";
             nudX.Size = new Size(217, 23);
             nudX.TabIndex = 1;
             nudX.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            nudX.ValueChanged += nudX_ValueChanged;
             // 
             // labelXSize
             // 
@@ -208,6 +218,16 @@
             lblReadiness.TabIndex = 0;
             lblReadiness.Text = "Algorithm Ready to Run!";
             // 
+            // txtLog
+            // 
+            txtLog.Location = new Point(3, 198);
+            txtLog.Multiline = true;
+            txtLog.Name = "txtLog";
+            txtLog.PlaceholderText = "Output Log";
+            txtLog.ScrollBars = ScrollBars.Vertical;
+            txtLog.Size = new Size(270, 231);
+            txtLog.TabIndex = 2;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -221,6 +241,7 @@
             ((System.ComponentModel.ISupportInitialize)SplitContainer).EndInit();
             SplitContainer.ResumeLayout(false);
             FlowLayoutPanelRightControls.ResumeLayout(false);
+            FlowLayoutPanelRightControls.PerformLayout();
             GroupBoxGridConfig.ResumeLayout(false);
             GroupBoxGridConfig.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudY).EndInit();
@@ -247,5 +268,6 @@
         private Button btnNextStep;
         private Button btnRunSteps;
         private Button btnRun;
+        private TextBox txtLog;
     }
 }
